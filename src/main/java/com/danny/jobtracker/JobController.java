@@ -1,6 +1,5 @@
 package com.danny.jobtracker;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,16 +11,20 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/jobs")
 public class JobController {
-    private final List<Job> jobs = new ArrayList<>();
+
+    private final JobRepository jobs;
+
+    public JobController(JobRepository jobs) {
+        this.jobs = jobs;
+    }
 
     @GetMapping
     public List<Job> list() {
-        return jobs;
+        return jobs.findAll();
     }
 
     @PostMapping
     public Job add(@RequestBody Job job) {
-        jobs.add(job);
-        return job;
+        return jobs.save(job);
     }
 }
